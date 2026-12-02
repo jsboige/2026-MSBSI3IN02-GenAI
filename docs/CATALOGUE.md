@@ -1,4 +1,4 @@
-# Catalogue Bachelor — 94 projets
+# Catalogue Bachelor — 95 projets
 
 Chaque fiche pose une question précise, dit ce qu'il faut construire pour y répondre et comment mesurer le résultat. Choisissez une famille, puis comparez les fiches sur trois points : le verrou technique, le protocole de réussite et le plan B.
 
@@ -14,7 +14,7 @@ Tous les projets tiennent en six semaines et restent démontrables sans API paya
 
 **Logiciels et services génératifs** (6)　[B4 : Générateur auto-validant de notebooks](#fiche-b4) · [F3 : Application GenAI observable avec .NET Aspire](#fiche-f3) · [F4 : Routeur multi-fournisseurs avec failover](#fiche-f4) · [F5 : Assistant support avec escalade mesurée](#fiche-f5) · [G2 : Garde-fous Roslyn pour code généré](#fiche-g2) · [G3 : Pair-programming IA en étude contrôlée](#fiche-g3)
 
-**Évaluation, données et apprentissage** (6)　[H4 : Provenance et détection de contenus synthétiques](#fiche-h4) · [H5 : Constitution IA et coût des refus](#fiche-h5) · [J2 : Analyste multimodal de données](#fiche-j2) · [J3 : Expériences reproductibles auto-validées](#fiche-j3) · [K1 : Confidentialité des données synthétiques](#fiche-k1) · [L3 : Tuteur adaptatif avec mesure d'apprentissage](#fiche-l3)
+**Évaluation, données et apprentissage** (7)　[H4 : Provenance et détection de contenus synthétiques](#fiche-h4) · [H5 : Constitution IA et coût des refus](#fiche-h5) · [J2 : Analyste multimodal de données](#fiche-j2) · [J3 : Expériences reproductibles auto-validées](#fiche-j3) · [K1 : Confidentialité des données synthétiques](#fiche-k1) · [L3 : Tuteur adaptatif avec mesure d'apprentissage](#fiche-l3) · [BSI-03 : Du drone au portail cartographique](#fiche-bsi-03)
 
 **Adaptation et inférence** (4)　[I1 : QLoRA sans contamination de l'évaluation](#fiche-i1) · [I2 : Inférence locale .NET face aux API cloud](#fiche-i2) · [I3 : Frontière coût-précision du test-time compute](#fiche-i3) · [I4 : Fusion et routage de modèles spécialisés](#fiche-i4)
 
@@ -364,6 +364,23 @@ Mesurer l'effet d'un assistant de code sur des tâches comparables, avec et sans
 **Références** : [METR — Early-2025 AI Coding Study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) · [SWE-bench](https://www.swebench.com/) · [SPACE framework](https://queue.acm.org/detail.cfm?id=3454124)
 
 ## Évaluation, données et apprentissage
+
+<a id="fiche-bsi-03"></a>
+
+### BSI-03 — Du drone au portail cartographique : un MNT qu'on peut vérifier
+
+**Difficulté : 3/5** · Mots-clés : `géospatial`, `photogrammétrie`, `MNT`, `3D Tiles`, `SIG`
+
+Une orthophoto nette ne prouve rien sur le relief. À partir d'un petit jeu drone public autorisé, le projet distingue le MNS (sol et objets) du MNT (sol nu), compare ce dernier à une référence altimétrique indépendante sur le même territoire, puis diffuse un échantillon consultable en 3D. Un rendu plus joli ne garantit pas une mesure plus juste.
+
+- **MVP** : jeu [brighton_beach](https://github.com/pierotofy/drone_dataset_brighton_beach) reconstruit ou repris pré-calculé ; exports GeoTIFF et LAS/LAZ ouverts dans un SIG indépendant ; comparaison altimétrique sur un secteur commun à une référence indépendante adaptée ; échantillon tuilé consultable dans un navigateur.
+- **Réussite** : écart altimétrique rapporté avec son protocole (CRS, unités, échantillonnage), dispersion et zones sans mesure ; artefacts déclarés ; chargement initial et raffinement au zoom mesurés à cadrage fixe ; zoom et rotation vérifiés sous deux angles.
+- **Extensions** : comparer deux logiciels de reconstruction ; tuiler à deux résolutions ; publier WMS/WMTS à côté des tuiles de maillage ; comparer un profil en long à la référence.
+- **Faisabilité** : CPU seul, WebODM dans Docker, GPU facultatif ; budget cible inférieur à 5 €. Plan B : produits pré-calculés, tuilage et mesure sans reconstruction. Pour un jeu situé en France, le RGE ALTI peut fournir une référence ; il ne couvre pas le jeu britannique `brighton_beach`.
+
+**CoursIA** : [Photogrammétrie et MNT](https://github.com/jsboige/CoursIA/blob/main/MyIA.AI.Notebooks/GenAI/3D/3D-09-Photogrammetrie-MNT-Python.ipynb) · [Qualifier un MNT en SIG](https://github.com/jsboige/CoursIA/blob/main/MyIA.AI.Notebooks/GenAI/3D/3D-11-Qualifier-un-MNT-SIG-Python.ipynb) · [Diffusion 3D Tiles](https://github.com/jsboige/CoursIA/blob/main/MyIA.AI.Notebooks/GenAI/3D/10-SIG-3D-Tiles-Python.ipynb) — ressources complémentaires, non prérequises.
+
+**Références** : [OpenDroneMap](https://docs.opendronemap.org/) · [OGC 3D Tiles](https://www.ogc.org/standard/3dtiles/) · [RGE ALTI](https://geoservices.ign.fr/rgealti) · [Potree](https://github.com/potree/potree) · [py3dtiles](https://gitlab.com/py3dtiles/py3dtiles). Choisir et citer un manuel de photogrammétrie, puis confronter les résultats à ses méthodes dans le rapport.
 
 <a id="fiche-h4"></a>
 
